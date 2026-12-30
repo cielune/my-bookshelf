@@ -1,0 +1,34 @@
+# Kiro (docs de spec et config)
+.kiro/specs/
+.config.kiro
+
+# Données personnelles de l'instance (base, couvertures, livres importés)
+instance/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Tests et outils
+.pytest_cache/
+.hypothesis/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets et environnement local
+.env
+.env.*
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
