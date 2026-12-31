@@ -1,0 +1,22 @@
+{
+  "arrow_state": [
+    { "name": "covers fit with room to spare", "scroll_left": 0, "client_w": 600, "scroll_w": 450, "expected": [false, false] },
+    { "name": "covers fit exactly", "scroll_left": 0, "client_w": 600, "scroll_w": 600, "expected": [false, false] },
+    { "name": "overflow, at start", "scroll_left": 0, "client_w": 600, "scroll_w": 1000, "expected": [false, true] },
+    { "name": "overflow, in the middle", "scroll_left": 200, "client_w": 600, "scroll_w": 1000, "expected": [true, true] },
+    { "name": "overflow, at end", "scroll_left": 400, "client_w": 600, "scroll_w": 1000, "expected": [true, false] },
+    { "name": "overflow by one pixel, at start", "scroll_left": 0, "client_w": 600, "scroll_w": 601, "expected": [false, true] },
+    { "name": "fractional position just before end", "scroll_left": 399.5, "client_w": 600, "scroll_w": 1000, "expected": [true, true] }
+  ],
+  "next_scroll": [
+    { "name": "one step right", "scroll_left": 0, "client_w": 600, "scroll_w": 1000, "step": 160, "direction": 1, "expected": 160 },
+    { "name": "one step left", "scroll_left": 320, "client_w": 600, "scroll_w": 1000, "step": 160, "direction": -1, "expected": 160 },
+    { "name": "right step clamped to end", "scroll_left": 320, "client_w": 600, "scroll_w": 1000, "step": 160, "direction": 1, "expected": 400 },
+    { "name": "left step clamped to start", "scroll_left": 100, "client_w": 600, "scroll_w": 1000, "step": 160, "direction": -1, "expected": 0 },
+    { "name": "stays at end", "scroll_left": 400, "client_w": 600, "scroll_w": 1000, "step": 160, "direction": 1, "expected": 400 },
+    { "name": "stays at start", "scroll_left": 0, "client_w": 600, "scroll_w": 1000, "step": 160, "direction": -1, "expected": 0 },
+    { "name": "nothing overflows, right", "scroll_left": 0, "client_w": 600, "scroll_w": 450, "step": 160, "direction": 1, "expected": 0 },
+    { "name": "nothing overflows, left", "scroll_left": 0, "client_w": 600, "scroll_w": 450, "step": 160, "direction": -1, "expected": 0 },
+    { "name": "fractional position and step", "scroll_left": 10.5, "client_w": 600, "scroll_w": 1000, "step": 160.25, "direction": 1, "expected": 170.75 }
+  ]
+}

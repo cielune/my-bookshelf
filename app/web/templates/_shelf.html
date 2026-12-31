@@ -1,0 +1,30 @@
+<section class="shelf" data-genre="{{ shelf.genre }}">
+  <div class="shelf-header">
+    <h2 class="shelf-genre">{{ shelf.genre }}</h2>
+    <div class="shelf-header-right">
+      <span class="shelf-count">{{ shelf.count }}</span>
+      <button type="button" class="shelf-arrow shelf-arrow-left" aria-label="Scroll left">&#8249;</button>
+      <button type="button" class="shelf-arrow shelf-arrow-right" aria-label="Scroll right">&#8250;</button>
+    </div>
+  </div>
+  <div class="shelf-window">
+    <ul class="shelf-covers">
+      {% for book in shelf.books %}
+      <li class="shelf-item">
+        <button type="button" class="book-cover-button" data-book-id="{{ book.id }}"
+                data-url="/books/{{ book.id }}" aria-label="{{ book.title }}">
+          {% if book.cover_path %}
+          <img class="book-cover" src="/books/{{ book.id }}/cover" alt="{{ book.title }}" loading="lazy">
+          {% else %}
+          <div class="book-cover cover-placeholder"><span class="cover-placeholder-title">{{ book.title }}</span></div>
+          {% endif %}
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="shelf-base" style="width: min({{ shelf.base_width }}px, 100%); background-color: {{ shelf.color }};">
+    <span class="rivet rivet-left" aria-hidden="true"></span>
+    <span class="rivet rivet-right" aria-hidden="true"></span>
+  </div>
+</section>

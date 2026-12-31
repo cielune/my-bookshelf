@@ -1,0 +1,42 @@
+<article class="book-modal" data-book-id="{{ book.id }}">
+  <div class="book-modal-cover">
+    {% if book.cover_path %}
+    <img class="book-cover" src="/books/{{ book.id }}/cover" alt="{{ book.title }}">
+    {% else %}
+    <div class="book-cover cover-placeholder"><span class="cover-placeholder-title">{{ book.title }}</span></div>
+    {% endif %}
+  </div>
+  <div class="book-modal-details">
+    <h2 class="book-modal-title">{{ book.title }}</h2>
+    <p class="book-modal-authors">{{ book.authors | join(", ") }}</p>
+    <dl class="book-modal-meta">
+      <dt>Genre</dt><dd class="book-modal-genre">{{ book.genre }}</dd>
+      <dt>Status</dt><dd class="book-modal-status">{{ book.status }}</dd>
+    </dl>
+    <div class="book-modal-review">
+      {% if book.review and book.review.strip() %}
+      <p>{{ book.review }}</p>
+      {% else %}
+      <p class="no-review">No review</p>
+      {% endif %}
+    </div>
+
+    <div class="book-modal-actions">
+      {% if book.file_path %}
+      <a class="button button-download" href="/books/{{ book.id }}/file" download>Download</a>
+      {% endif %}
+      <button type="button" class="button button-edit" data-url="/books/{{ book.id }}/edit">Edit</button>
+      <button type="button" class="button button-delete" data-delete-open>Delete</button>
+      <button type="button" class="button button-close" data-close>Close</button>
+    </div>
+
+    <div class="delete-confirmation" data-delete-confirmation hidden>
+      <p class="delete-confirmation-text">Delete &quot;{{ book.title }}&quot;? This cannot be undone.</p>
+      <form method="post" action="/books/{{ book.id }}/delete" class="delete-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="button button-danger">Delete</button>
+        <button type="button" class="button button-cancel" data-delete-cancel>Cancel</button>
+      </form>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookshelf</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/mobile.css"
+        media="(max-width: {{ config["MOBILE_BREAKPOINT"] - 0.02 }}px)">
+  <style>
+    :root {
+      --cover-w: {{ config["COVER_WIDTH_DESKTOP"] }}px;
+      --cover-w-desktop: {{ config["COVER_WIDTH_DESKTOP"] }}px;
+      --cover-w-mobile: {{ config["COVER_WIDTH_MOBILE"] }}px;
+    }
+    @media (max-width: {{ config["MOBILE_BREAKPOINT"] - 0.02 }}px) {
+      :root { --cover-w: {{ config["COVER_WIDTH_MOBILE"] }}px; }
+    }
+  </style>
+</head>
+<body data-mobile-breakpoint="{{ config['MOBILE_BREAKPOINT'] }}"
+      data-csrf-token="{{ csrf_token() }}">
+  <header class="site-header">
+    <h1 class="site-title">MY BOOKSHELF</h1>
+    <button type="button" id="add-book-button" class="add-book-button"
+            data-url="/books/new">Add a book</button>
+  </header>
+
+  <main class="site-main" id="shelves">
+    {% if shelves %}
+      {% for shelf in shelves %}
+        {% include "_shelf.html" %}
+      {% endfor %}
+    {% else %}
+      <p class="empty-library">Your shelves are empty. Add your first book.</p>
+    {% endif %}
+  </main>
+
+  <div class="add-book-fade" aria-hidden="true"></div>
+
+  <dialog id="book-dialog" class="book-dialog" aria-label="Book details"></dialog>
+  <dialog id="form-dialog" class="book-dialog" aria-label="Book form"></dialog>
+
+  <script src="/static/js/shelf.js"></script>
+  <script src="/static/js/modal.js"></script>
+  <script src="/static/js/form.js"></script>
+</body>
+</html>

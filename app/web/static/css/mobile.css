@@ -1,0 +1,44 @@
+/* My bookshelf - mobile styles.
+   Loaded after style.css through a <link media="..."> whose width comes from
+   the configuration. --cover-w is set by the inline <style> of index.html. */
+
+.site-header { padding: 20px 12px 8px; }
+.site-title { font-size: 1.5rem; }
+
+.site-main {
+  padding: 8px 12px;
+  /* Reserve room for the fixed button + fade under the last shelf */
+  padding-bottom: var(--mobile-btn-space);
+}
+
+.add-book-fade {
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to bottom, rgba(250, 248, 244, 0), var(--bg) 70%);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.add-book-button {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+}
+
+.book-modal { flex-direction: column; align-items: center; }
+.book-modal-details { width: 100%; }
+.book-dialog {
+  width: 100vw;
+  max-width: 100vw;
+  max-height: 100vh;
+  height: 100vh;
+  margin: 0;
+  border-radius: 0;
+  padding: 16px;
+}

@@ -1,0 +1,88 @@
+{#- Context: form (dict: title, authors list, genre, status, review), errors (dict),
+    book (BookRecord or None when creating). -#}
+{% set form = form or {} %}
+{% set errors = errors or {} %}
+{% set authors = form.get("authors") or [""] %}
+<form method="post" enctype="multipart/form-data" class="book-form" id="book-form"
+      action="{{ '/books/%d' % book.id if book else '/books' }}" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if book %}<input type="hidden" name="_method" value="PUT">{% endif %}
+  <input type="hidden" name="cover_id" id="cover-id" value="{{ form.get('cover_id') or '' }}">
+
+  <h2 class="form-title">{{ "Edit book" if book else "Add a book" }}</h2>
+
+  <div class="form-search">
+    <label for="openlibrary-query">Search</label>
+    <div class="form-search-row">
+      <input type="text" id="openlibrary-query" autocomplete="off">
+      <button type="button" id="openlibrary-search" class="button">Search</button>
+    </div>
+    <p class="form-search-message" id="openlibrary-message" role="status"></p>
+    <ul class="form-search-results" id="openlibrary-results"></ul>
+  </div>
+
+  <div class="form-field">
+    <label for="field-title">Title</label>
+    <input type="text" id="field-title" name="title" value="{{ form.get('title') or '' }}" required>
+    {% if errors.get("title") %}<p class="field-error" data-field="title">{{ errors["title"] }}</p>{% endif %}
+  </div>
+
+  <div class="form-field">
+    <label for="field-authors-0">Authors</label>
+    <div id="authors-list" class="authors-list">
+      {% for author in authors %}
+      <input type="text" id="field-authors-{{ loop.index0 }}" class="author-input" name="authors" value="{{ author }}">
+      {% endfor %}
+    </div>
+    <button type="button" id="add-author" class="button button-small">Add an author</button>
+    {% if errors.get("authors") %}<p class="field-error" data-field="authors">{{ errors["authors"] }}</p>{% endif %}
+  </div>
+
+  <div class="form-field">
+    <label for="field-genre">Genre</label>
+    <select id="field-genre" name="genre" required>
+      <option value="">Choose a genre</option>
+      {% for genre in config["GENRES"] %}
+      <option value="{{ genre }}"{% if form.get("genre") == genre %} selected{% endif %}>{{ genre }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.get("genre") %}<p class="field-error" data-field="genre">{{ errors["genre"] }}</p>{% endif %}
+  </div>
+
+  <div class="form-field">
+    <label for="field-status">Status</label>
+    <select id="field-status" name="status" required>
+      <option value="">Choose a status</option>
+      {% for status in config["STATUSES"] %}
+      <option value="{{ status }}"{% if form.get("status") == status %} selected{% endif %}>{{ status }}</option>
+      {% endfor %}
+    </select>
+    {% if errors.get("status") %}<p class="field-error" data-field="status">{{ errors["status"] }}</p>{% endif %}
+  </div>
+
+  <div class="form-field">
+    <label for="field-review">Review</label>
+    <textarea id="field-review" name="review" rows="4">{{ form.get("review") or "" }}</textarea>
+    {% if errors.get("review") %}<p class="field-error" data-field="review">{{ errors["review"] }}</p>{% endif %}
+  </div>
+
+  <div class="form-field">
+    <label for="field-cover">Cover</label>
+    <input type="file" id="field-cover" name="cover" accept="image/jpeg,image/png,image/webp">
+    <ul class="cover-options" id="cover-options"></ul>
+    {% if errors.get("cover") %}<p class="field-error" data-field="cover">{{ errors["cover"] }}</p>{% endif %}
+  </div>
+
+  <div class="form-field">
+    <label for="field-book-file">Book file</label>
+    <input type="file" id="field-book-file" name="book_file" accept=".pdf,.epub,application/pdf,application/epub+zip">
+    {% if errors.get("book_file") %}<p class="field-error" data-field="book_file">{{ errors["book_file"] }}</p>{% endif %}
+  </div>
+
+  {% if errors.get("book") %}<p class="field-error" data-field="book">{{ errors["book"] }}</p>{% endif %}
+
+  <div class="form-actions">
+    <button type="submit" class="button button-primary">Save</button>
+    <button type="button" class="button button-cancel" data-close>Cancel</button>
+  </div>
+</form>
