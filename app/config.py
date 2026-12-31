@@ -1,4 +1,4 @@
-"""Configuration par défaut. Surchargeable par instance/config.py ou variables d'environnement."""
+"""Default configuration. Can be overridden by instance/config.py or environment variables."""
 import importlib.util
 import json
 import os
@@ -10,7 +10,7 @@ class Config:
     BOOKS_DIR = "instance/books"
     GENRES = ["Novels", "Mystery", "Psychology", "Design", "Science Fiction",
               "Fantasy", "Romance", "Biography", "History", "Self-Help", "Other"]
-    # Couleur fixe et semi-transparente de Base_Étagère par genre (8.12, 8.13)
+    # Fixed, semi-transparent Shelf_Base color per genre (8.12, 8.13)
     GENRE_COLORS = {
         "Novels": "rgba(139, 94, 60, 0.55)",
         "Mystery": "rgba(128, 74, 176, 0.55)",
@@ -24,7 +24,7 @@ class Config:
         "Self-Help": "rgba(242, 194, 48, 0.55)",
         "Other": "rgba(190, 190, 190, 0.55)",
     }
-    NEUTRAL_COLOR_GENRE = "Other"  # la Couleur_Neutre est la couleur de ce genre (8.14)
+    NEUTRAL_COLOR_GENRE = "Other"  # the Neutral_Color is the color of this genre (8.14)
     COVER_FORMATS = {"jpeg": "image/jpeg", "png": "image/png", "webp": "image/webp"}
     COVER_MAX_BYTES = 5 * 1024 * 1024
     BOOK_FORMATS = {"pdf": "application/pdf", "epub": "application/epub+zip"}
@@ -47,7 +47,7 @@ def _public_defaults():
 
 
 def _coerce(raw, default):
-    """Convertit une valeur d'environnement vers le type de la valeur par défaut."""
+    """Convert an environment value to the type of the default value."""
     if isinstance(default, bool):
         return raw.strip().lower() in ("1", "true", "yes", "on")
     if isinstance(default, int):
@@ -60,7 +60,7 @@ def _coerce(raw, default):
 
 
 def load_config(instance_path="instance", env=None):
-    """Retourne un dict : défauts, puis instance/config.py, puis variables BOOKSHELF_<NOM>."""
+    """Return a dict: defaults, then instance/config.py, then BOOKSHELF_<NAME> variables."""
     env = os.environ if env is None else env
     values = _public_defaults()
 

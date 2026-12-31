@@ -1,4 +1,4 @@
-"""Types applicatifs partagés entre les couches."""
+"""Application types shared between layers."""
 from __future__ import annotations
 
 from dataclasses import dataclass
